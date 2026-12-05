@@ -95,6 +95,7 @@ ACTIONS: list[ActionDef] = [
     A("tools.palette", "Command Palette…", "Tools", ("Ctrl+P", "Ctrl+Shift+P"), "system-search"),
     A("tools.clipboard", "Clipboard History", "Tools", ("Ctrl+Shift+V",), "edit-paste"),
     A("tools.reindex", "Re-index Content Search", "Tools", (), "view-refresh"),
+    A("tools.rice", "Rice Studio…", "Tools", ("Ctrl+Shift+R",), "preferences-desktop-theme"),
     A("tools.settings", "Settings…", "Tools", ("Ctrl+,",), "configure"),
     A("tools.keybindings", "Keyboard Shortcuts…", "Tools", ("Ctrl+Alt+,",), "configure-shortcuts"),
     A("help.updates", "Check for Updates…", "Help", (), "system-software-update"),

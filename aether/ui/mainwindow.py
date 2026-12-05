@@ -311,6 +311,14 @@ class MainWindow(QMainWindow):
         self._status_timer.start()
         QTimer.singleShot(2500, self._maybe_check_updates)
 
+        # ---- motion & eye candy (pure decoration: never allowed to break the window)
+        self.motion = None
+        try:
+            from aether.ui.motion import MotionController
+            self.motion = MotionController(self, cfg)
+        except Exception:  # noqa: BLE001
+            log.exception("motion engine disabled")
+
     # ================================================================== panes & tabs
     def make_pane(self) -> FilePane:
         pane = FilePane(self.cfg, self.thumbs)
@@ -479,6 +487,7 @@ class MainWindow(QMainWindow):
             "go.other_pane": self.switch_pane, "go.bookmark_add": self.add_bookmark,
             "tools.palette": self.show_palette, "tools.clipboard": self.show_clipboard,
             "tools.reindex": self.reindex, "tools.settings": lambda: self.show_settings(),
+            "tools.rice": self.open_rice_studio,
             "tools.keybindings": lambda: self.show_settings("Keyboard Shortcuts"),
             "help.updates": lambda: UpdateDialog(self.release, self).exec(),
             "help.about": lambda: AboutDialog(self).exec(),
@@ -529,8 +538,8 @@ class MainWindow(QMainWindow):
                       None, "view.refresh", "view.location"],
             "&Go": ["go.back", "go.forward", "go.up", "go.home", "go.root", "go.trash", None, "go.next_tab",
                     "go.prev_tab", "go.other_pane", None, "go.bookmark_add"],
-            "&Tools": ["tools.palette", "tools.clipboard", "tools.reindex", None, "tools.keybindings",
-                       "tools.settings"],
+            "&Tools": ["tools.palette", "tools.clipboard", "tools.reindex", None, "tools.rice",
+                       "tools.keybindings", "tools.settings"],
             "&Help": ["help.updates", None, "help.about"],
         }
         self.app_menu = QMenu(self)   # the same menus, for the toolbar button when the menubar is hidden
@@ -1823,9 +1832,55 @@ class MainWindow(QMainWindow):
 
     def _on_qss_reloaded(self, qss: str) -> None:
         app = QApplication.instance()
-        if app is not None:
+        if app is not None and qss != app.styleSheet():
             app.setStyleSheet(qss)
             self.show_message("Reloaded theme.qss", 2.5)
+
+    # ================================================================== Rice Studio
+    def _apply_theme_live(self) -> None:
+        """Push cfg.theme / cfg.glass_opacity to the whole UI without restarting."""
+        c = self.cfg
+        app = QApplication.instance()
+        app.setPalette(theme_mod.palette(c.theme))
+        qss = theme_mod.write_theme_qss(c.theme, c.glass_opacity, overwrite=True)
+        app.setStyleSheet(qss)
+        dark = theme_mod.is_dark(c.theme)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, dark)
+        setup_icon_theme(c.icon_theme, dark)
+        self.sidebar.theme = c.theme
+        self.launcher.set_theme(c.theme)
+        for p in self._all_panes():
+            p.set_theme(c.theme)
+
+    def _preview_rice(self, r: dict) -> None:
+        from aether import rice as rice_mod
+        self.cfg.values["theme"] = rice_mod.theme_dict(r)
+        self.cfg.values["glass_opacity"] = r["glass"]
+        self._apply_theme_live()
+        if self.motion is not None:
+            self.motion.reconfigure(r)
+
+    def open_rice_studio(self) -> None:
+        from aether.ui.ricing import RiceStudio
+        old_theme = self.cfg.values["theme"]
+        old_glass = self.cfg.values["glass_opacity"]
+        dlg = RiceStudio(self.cfg.get("rice") or {}, self)
+        dlg.preview.connect(self._preview_rice)
+        if dlg.exec():
+            r = dlg.result_rice()
+            self._preview_rice(r)
+            self.cfg.values["rice"] = r
+            try:
+                self.cfg.save()
+            except OSError as exc:
+                self.error("Rice Studio", f"Could not save your rice:\n{exc}")
+                return
+            self.show_message("Rice saved ✨", 3)
+        elif not self.cfg.get("rice"):
+            # never riced before: Cancel goes back to the exact theme you had, not a rice version of it
+            self.cfg.values["theme"] = old_theme
+            self.cfg.values["glass_opacity"] = old_glass
+            self._apply_theme_live()
 
     def _on_config_reloaded(self) -> None:
         from aether import config

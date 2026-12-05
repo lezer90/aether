@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <title>Aether</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f2630"/>
-      <stop offset="1" stop-color="#11151b"/>
-    </linearGradient>
     <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1b8fa1"/>
       <stop offset="1" stop-color="#136b79"/>
@@ -18,25 +14,25 @@
       <stop offset="1" stop-color="#f2b23a"/>
     </linearGradient>
   </defs>
-  <!-- app tile -->
-  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#bg)"/>
-  <rect x="24.5" y="24.5" width="463" height="463" rx="103.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/>
-  <!-- folder back with tab -->
-  <path d="M104 168c0-17.7 14.3-32 32-32h76c9.6 0 18.7 4.3 24.8 11.8L254 168h122c17.7 0 32 14.3 32 32v168
-           c0 17.7-14.3 32-32 32H136c-17.7 0-32-14.3-32-32z" fill="url(#back)"/>
-  <!-- folder front -->
-  <path d="M104 216c0-13.3 10.7-24 24-24h256c13.3 0 24 10.7 24 24v152c0 17.7-14.3 32-32 32H136
-           c-17.7 0-32-14.3-32-32z" fill="url(#front)"/>
-  <path d="M128 192h256c13.3 0 24 10.7 24 24v6H104v-6c0-13.3 10.7-24 24-24z" fill="#ffffff" fill-opacity="0.16"/>
-  <!-- the "A" crystal: a faceted gem -->
-  <g transform="translate(256 300)">
-    <path d="M0 -78 L52 -18 L0 66 L-52 -18 Z" fill="url(#gem)"/>
-    <path d="M0 -78 L52 -18 L0 -2 Z" fill="#fff4cf" fill-opacity="0.55"/>
-    <path d="M-52 -18 L0 -2 L0 66 Z" fill="#c98a1c" fill-opacity="0.35"/>
-    <path d="M0 -78 L52 -18 L0 66 L-52 -18 Z" fill="none" stroke="#11151b" stroke-opacity="0.25" stroke-width="3"
-          stroke-linejoin="round"/>
+  <!-- no background tile: the mark sits on whatever is behind it -->
+  <g transform="translate(256 262) scale(1.35) translate(-256 -268)">
+    <!-- folder back with tab -->
+    <path d="M104 168c0-17.7 14.3-32 32-32h76c9.6 0 18.7 4.3 24.8 11.8L254 168h122c17.7 0 32 14.3 32 32v168
+             c0 17.7-14.3 32-32 32H136c-17.7 0-32-14.3-32-32z" fill="url(#back)"/>
+    <!-- folder front -->
+    <path d="M104 216c0-13.3 10.7-24 24-24h256c13.3 0 24 10.7 24 24v152c0 17.7-14.3 32-32 32H136
+             c-17.7 0-32-14.3-32-32z" fill="url(#front)"/>
+    <path d="M128 192h256c13.3 0 24 10.7 24 24v6H104v-6c0-13.3 10.7-24 24-24z" fill="#ffffff" fill-opacity="0.16"/>
+    <!-- the "A" crystal: a faceted gem -->
+    <g transform="translate(256 300)">
+      <path d="M0 -78 L52 -18 L0 66 L-52 -18 Z" fill="url(#gem)"/>
+      <path d="M0 -78 L52 -18 L0 -2 Z" fill="#fff4cf" fill-opacity="0.55"/>
+      <path d="M-52 -18 L0 -2 L0 66 Z" fill="#c98a1c" fill-opacity="0.35"/>
+      <path d="M0 -78 L52 -18 L0 66 L-52 -18 Z" fill="none" stroke="#11151b" stroke-opacity="0.25" stroke-width="3"
+            stroke-linejoin="round"/>
+    </g>
+    <!-- orbit -->
+    <ellipse cx="256" cy="296" rx="112" ry="30" fill="none" stroke="#e8fbff" stroke-opacity="0.7" stroke-width="7"
+             transform="rotate(-14 256 296)" stroke-dasharray="470 60" stroke-linecap="round"/>
   </g>
-  <!-- orbit -->
-  <ellipse cx="256" cy="296" rx="112" ry="30" fill="none" stroke="#e8fbff" stroke-opacity="0.55" stroke-width="7"
-           transform="rotate(-14 256 296)" stroke-dasharray="470 60" stroke-linecap="round"/>
 </svg>

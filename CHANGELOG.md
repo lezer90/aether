@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Rice Studio** (Tools → Rice Studio…, Ctrl+Shift+R): rice Aether from a GUI with live preview —
+  12 palettes, 8 full presets, per-colour tweaks, glass, corner radius, font, spacing, wallpaper,
+  import/export of rices as JSON
+- Motion engine: animated aurora / particle / starfield backgrounds, folder slide transitions, tab fades,
+  click ripples, hover glow, menu fade-in, toast notifications, startup splash, animated logo that spins
+  faster while files are copying, optional cursor sparkles; four motion levels from Off to Unhinged
+- `scripts/render-icons.sh` to regenerate the PNG icons
+
+### Changed
+- The logo no longer has a background tile
+
 ## [2.0.0] - 2026-12-05
 
 ### Added

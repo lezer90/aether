@@ -159,7 +159,7 @@ def palette(theme: str | dict[str, Any] = "sculk") -> QPalette:
 
 def stylesheet(theme: str | dict[str, Any] = "sculk", glass_opacity: float | None = None) -> str:
     c = colors(theme, glass_opacity=glass_opacity)
-    return f"""/* Aether Glassmorphic Sculk Theme — auto-generated from config.json, live hot-reloaded */
+    qss = f"""/* Aether Glassmorphic Sculk Theme — auto-generated from config.json, live hot-reloaded */
 #AetherRoot {{
     background: {c['window_rgba']};
 }}
@@ -546,6 +546,11 @@ QScrollBar::add-page, QScrollBar::sub-page {{
     background: transparent;
 }}
 """
+    if isinstance(theme, dict):
+        # Rice Studio: fonts + spacing on top of the colour rules
+        from aether import rice as rice_mod
+        qss += rice_mod.extra_qss(theme)
+    return qss
 
 
 def write_theme_qss(theme: str | dict[str, Any], glass_opacity: float | None = None,
