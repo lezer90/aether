@@ -1,0 +1,44 @@
+# Maintainer: Your Name <you@example.com>
+pkgname=aether
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="Fast file manager with drive management, split panes, tabs and local semantic search"
+arch=('any')
+url="https://github.com/your-github-username/aether"
+license=('MIT')
+depends=('python' 'python-pyqt6' 'udisks2' 'polkit' 'xdg-utils' 'hicolor-icon-theme')
+optdepends=(
+  'ntfs-3g: open Windows (NTFS) partitions'
+  'exfatprogs: exFAT USB drives and SD cards'
+  'dosfstools: FAT32 drives'
+  'papirus-icon-theme: recommended icon theme'
+  'ffmpegthumbnailer: video thumbnails'
+  'poppler: PDF thumbnails'
+  'libarchive: extract rar, 7z, iso and more (bsdtar)'
+  'p7zip: create .7z archives'
+  'fd: faster file-name search'
+  'wl-clipboard: clipboard history on Wayland'
+  'ollama: local embeddings for content search'
+  'python-pygments: syntax-highlighted previews'
+  'python-watchdog: re-index files when they change'
+  'python-pypdf: search inside PDFs'
+)
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 aether.desktop "$pkgdir/usr/share/applications/aether.desktop"
+  install -Dm644 assets/aether.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/aether.svg"
+  for s in 16 24 32 48 64 128 256 512; do
+    install -Dm644 "assets/icons/aether-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/aether.png"
+  done
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

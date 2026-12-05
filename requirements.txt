@@ -1,0 +1,6 @@
+# PyQt6 is best installed from your distribution (Arch: python-pyqt6).
+# install.sh creates a venv with --system-site-packages so it is picked up automatically.
+chromadb>=0.5
+watchdog>=4.0
+pypdf>=4.0
+pygments>=2.15

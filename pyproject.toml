@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aether"
+dynamic = ["version"]
+description = "A fast, keyboard-friendly file manager for Linux with drive management and local semantic search"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Your Name" }]
+keywords = ["file-manager", "linux", "pyqt6", "arch-linux", "semantic-search"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment :: File Managers",
+]
+dependencies = ["PyQt6>=6.5"]
+
+[project.optional-dependencies]
+search = ["chromadb>=0.5", "watchdog>=4", "pypdf>=4", "pygments>=2.15"]
+dev = ["ruff>=0.5"]
+
+[project.scripts]
+aether = "aether.app:main"
+
+[project.urls]
+Homepage = "https://github.com/your-github-username/aether"
+Issues = "https://github.com/your-github-username/aether/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "aether.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["aether*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "N", "SIM"]
+ignore = ["B905", "N818", "N806", "SIM105", "SIM108", "SIM102", "SIM115", "B023", "N802", "E731", "UP037"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "B017"]

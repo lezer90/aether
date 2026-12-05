@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Aether
+GenericName=File Manager
+Comment=Browse files, drives and USB sticks; search inside your files
+Exec=aether %U
+TryExec=aether
+Icon=aether
+Terminal=false
+StartupNotify=true
+StartupWMClass=aether
+Categories=System;FileTools;FileManager;Utility;Qt;
+Keywords=files;folders;explorer;browser;drives;usb;search;
+MimeType=inode/directory;
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=aether

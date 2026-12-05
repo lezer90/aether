@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Plug in a USB drive
+        2. Click it in the sidebar
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Aether version
+      description: Help → About Aether
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribution and desktop
+      placeholder: Arch Linux, Hyprland 0.45 (Wayland)
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Contents of ~/.local/state/aether/aether.log (remove anything private)
+      render: text
