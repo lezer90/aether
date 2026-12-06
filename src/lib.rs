@@ -3,9 +3,12 @@
 pub mod apps;
 pub mod archives;
 pub mod config;
+pub mod devices;
 pub mod fileops;
 pub mod git_radar;
+pub mod history;
 pub mod keybindings;
+pub mod rice;
 pub mod sandbox;
 pub mod trash;
 

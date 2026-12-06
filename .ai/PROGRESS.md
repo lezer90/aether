@@ -14,3 +14,8 @@
 - `aether/apps.py` -> `src/apps.rs` — **COMPLETED**
 - `aether/sandbox.py` -> `src/sandbox.rs` — **COMPLETED**
 - `aether/git_radar.py` -> `src/git_radar.rs` — **COMPLETED**
+
+## Batch 4 (Devices, History, Rice)
+- `aether/devices.py` -> `src/devices.rs` — **COMPLETED**
+- `aether/history.py` -> `src/history.rs` — **COMPLETED**
+- `aether/rice.py` -> `src/rice.rs` — **COMPLETED**

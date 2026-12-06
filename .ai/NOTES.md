@@ -54,3 +54,18 @@
 ### `src/git_radar.rs` (from `aether/git_radar.py`)
 - `CODE_EXTS`, `SKIP_DIRS`, `GitStatusInfo { root, branch, dirty_count, file_badges, dir_badges, fetched_at }`, `ImportHit { importer, line, statement, target }`.
 - `find_repo_root(&Path)`, `inspect_git(&Path, bool)`, `invalidate_git(&Path)`, `find_importers(&[PathBuf], usize, usize)`.
+
+### `src/devices.rs` (from `aether/devices.py`)
+- `DeviceError { message, can_retry_readonly }`, `Device { path, name, label, fstype, size, mountpoints, removable, transport, model, uuid, disk, kind, read_only, encrypted, locked, container, children }`.
+- `human_size(u64)`, `parse_lsblk(&Value, bool)`, `network_mounts(Option<&Path>)`, `list_devices(bool)`.
+- UDisks2 actions: `mount`, `unmount`, `unlock`, `lock`, `eject`, `mount_by_path`.
+- `DeviceMonitor` (background polling thread with `start`, `stop`, `refresh`, `devices`, `error`).
+
+### `src/rice.rs` (from `aether/rice.py`)
+- `PALETTES`, `MOTION_LEVELS`, `BACKGROUNDS`, `DENSITIES`, `PRESETS`, `default_rice()`.
+- `mix`, `rgba`, `normalize`, `apply_preset`, `theme_dict`, `is_dark`, `extra_qss`, `export_json`, `import_json`.
+
+### `src/history.rs` (from `aether/history.py`)
+- `SKIP_SNAPSHOT_DIRS`, `history_root()`, `undo_db_path()`, `detect_filesystem(&Path)`.
+- `Snapshot`, `SnapshotDiff`, `TimeTravelStore` (`new`, `with_root`, `create_snapshot`, `list_snapshots`, `diff_snapshot`, `restore_snapshot`).
+- `UndoEntry`, `PersistentUndoDB` (SQLite via `rusqlite`: `new`, `push`, `peek_latest`, `list_pending`, `mark_undone`).
