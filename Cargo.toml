@@ -15,5 +15,10 @@ serde_json = "1"
 notify = "8"
 zip = "2"
 tar = "0.4"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+bzip2 = "0.5"
+xz2 = "0.1"
+sha1 = "0.10"
+tempfile = "3"
 rusqlite = { version = "0.32", features = ["bundled"] }
 libc = "0.2"

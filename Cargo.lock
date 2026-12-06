@@ -23,6 +23,8 @@ dependencies = [
 name = "aether"
 version = "2.0.0"
 dependencies = [
+ "bzip2",
+ "flate2",
  "gtk4",
  "libadwaita",
  "libc",
@@ -31,8 +33,11 @@ dependencies = [
  "rusqlite",
  "serde",
  "serde_json",
+ "sha1",
  "tar",
+ "tempfile",
  "tokio",
+ "xz2",
  "zip",
 ]
 

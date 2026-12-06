@@ -23,3 +23,20 @@
 - `VIEW_SCOPED: &[&str]`, `by_id(&str) -> Option<&'static ActionDef>`, `normalize(&str) -> String`.
 - `Keymap { pub warnings: Vec<String>, pub bindings: HashMap<String, Vec<String>> }`:
   - `Keymap::new(overrides: Option<&Map<String, Value>>)`, `get`, `set`, `conflicts`, `who_uses`, `overrides`.
+
+### `src/trash.rs` (from `aether/trash.py`)
+- `TrashError(String)`, `TrashRecord { original, trashed, info }`, `TrashItem { name, trashed, info, original, deleted, trash_dir }`.
+- Functions: `home_trash()`, `trash_dirs()`, `put(&Path)`, `restore(&TrashRecord)`, `read_info(&Path)`, `list_items()`, `count()`, `restore_item(&TrashItem, Option<&str>)`, `delete_item(&TrashItem)`, `empty(Option<&AtomicBool>)`.
+
+### `src/fileops.rs` (from `aether/fileops.py`)
+- `Cancelled`, `CHUNK = 1 << 20`, `unique_name(&Path, &str)`, `is_within(&Path, &Path)`, `remove_any(&Path)`, `tree_stats(&Path, Option<&AtomicBool>)`.
+- `ConflictRequest` (Condvar-backed), `ConflictResponse`, `UndoRecord`, `undo(&UndoRecord) -> Vec<String>`.
+- `JobContext` (Arc-shared atomic progress, errors, cancel, conflict handler) + `Job` trait + `start_job`.
+- `TransferJob`, `TrashJob`, `DeleteJob`, `CallableJob`.
+- Quick ops: `rename`, `make_dir`, `make_file`, `make_links`, `plan_batch_rename`, `apply_batch_rename`, `chmod_tree`.
+
+### `src/archives.rs` (from `aether/archives.py`)
+- `EXTRACTABLE`, `FORMATS`, `BROWSABLE_ARCHIVES`, `ARCHIVE_URI_PREFIX = "archive://"`.
+- `ArchiveError::{Cancelled, Message(String)}`, `ArchiveEntry { name, inner_path, is_dir, size, mtime }`.
+- Functions: `is_archive`, `archive_stem`, `available_formats`, `extract`, `compress`, `is_browsable_archive`, `make_archive_uri`, `parse_archive_uri`, `list_archive`, `list_archive_dir`, `read_archive_member`, `extract_member`, `extract_member_temp`.
+- Note: `flate2` uses `default-features = false, features = ["rust_backend"]` in `Cargo.toml` so offline builds work with `miniz_oxide`.
