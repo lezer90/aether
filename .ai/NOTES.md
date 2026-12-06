@@ -40,3 +40,17 @@
 - `ArchiveError::{Cancelled, Message(String)}`, `ArchiveEntry { name, inner_path, is_dir, size, mtime }`.
 - Functions: `is_archive`, `archive_stem`, `available_formats`, `extract`, `compress`, `is_browsable_archive`, `make_archive_uri`, `parse_archive_uri`, `list_archive`, `list_archive_dir`, `read_archive_member`, `extract_member`, `extract_member_temp`.
 - Note: `flate2` uses `default-features = false, features = ["rust_backend"]` in `Cargo.toml` so offline builds work with `miniz_oxide`.
+
+### `src/apps.rs` (from `aether/apps.py`)
+- `DesktopApp { id, name, exec, icon, terminal, mime_types, no_display, path, generic_name }` with `argv(&[String])` and `accepts_multiple()`.
+- `parse_desktop_file(&Path, &str) -> Option<DesktopApp>`.
+- `AppRegistry { pub apps: HashMap<String, DesktopApp> }` with `new`, `reload`, `for_mime`, `default_for`, `visible`, `set_default`.
+- `launch(&DesktopApp, &[String], Option<&[String]>, Option<&Path>)`, `launch_command(&str, &[String], Option<&Path>)`.
+
+### `src/sandbox.rs` (from `aether/sandbox.py`)
+- `SCRIPT_EXTS`, `APPIMAGE_EXTS`, `SandboxError(String)`, `SandboxRun { argv, workdir, cleanup() }`.
+- `bwrap_available()`, `is_detonatable(&Path)`, `build_bwrap_command(&Path, bool, bool, Option<bool>)`, `spawn_detonate(&Path, bool, bool)`.
+
+### `src/git_radar.rs` (from `aether/git_radar.py`)
+- `CODE_EXTS`, `SKIP_DIRS`, `GitStatusInfo { root, branch, dirty_count, file_badges, dir_badges, fetched_at }`, `ImportHit { importer, line, statement, target }`.
+- `find_repo_root(&Path)`, `inspect_git(&Path, bool)`, `invalidate_git(&Path)`, `find_importers(&[PathBuf], usize, usize)`.

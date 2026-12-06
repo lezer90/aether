@@ -1,9 +1,12 @@
 //! Aether - a fast, modern file manager for Linux with built-in content search.
 
+pub mod apps;
 pub mod archives;
 pub mod config;
 pub mod fileops;
+pub mod git_radar;
 pub mod keybindings;
+pub mod sandbox;
 pub mod trash;
 
 pub const VERSION: &str = "2.0.0";

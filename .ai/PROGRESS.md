@@ -9,3 +9,8 @@
 - `aether/trash.py` -> `src/trash.rs` — **COMPLETED**
 - `aether/fileops.py` -> `src/fileops.rs` — **COMPLETED**
 - `aether/archives.py` -> `src/archives.rs` — **COMPLETED**
+
+## Batch 3 (Apps, Sandbox, Git Radar)
+- `aether/apps.py` -> `src/apps.rs` — **COMPLETED**
+- `aether/sandbox.py` -> `src/sandbox.rs` — **COMPLETED**
+- `aether/git_radar.py` -> `src/git_radar.rs` — **COMPLETED**
