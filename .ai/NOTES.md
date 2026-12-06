@@ -69,3 +69,16 @@
 - `SKIP_SNAPSHOT_DIRS`, `history_root()`, `undo_db_path()`, `detect_filesystem(&Path)`.
 - `Snapshot`, `SnapshotDiff`, `TimeTravelStore` (`new`, `with_root`, `create_snapshot`, `list_snapshots`, `diff_snapshot`, `restore_snapshot`).
 - `UndoEntry`, `PersistentUndoDB` (SQLite via `rusqlite`: `new`, `push`, `peek_latest`, `list_pending`, `mark_undone`).
+
+### `src/updater.rs` (from `aether/updater.py`)
+- `UpdateError(String)`, `Release { version, tag, name, notes, url, tarball_url, checksums_url, published }`.
+- `parse_version`, `is_newer`, `repo_configured`, `check_latest`, `install_type`, `describe_install`, `apply_managed`, `rollback`, `apply_git`, `apply`.
+
+### `src/parser.rs` (from `aether/parser.py`)
+- `Chunk { text, line, source_type }`, `ParseError(String)`.
+- `source_type`, `classify`, `is_ignored_path`, `iter_files`, `looks_binary`, `read_text`, `chunk_lines`, `chunk_markdown`, `parse_pdf` (via `pdftotext`), `parse_file`, `chunk_plain_text`, `looks_like_code`.
+
+### `src/actions.rs` (from `aether/actions.py`)
+- `LaunchError(String)`, `spawn_detached`, `find_terminal`, `editor_argv`, `open_file`, `open_in_codium`.
+- `DaemonControl` trait (implemented later by `AetherDaemon` in `src/daemon.rs`).
+- `ActionResult`, `Action`, `ActionRouter` (`is_command`, `projects`, `suggest`, `resolve`, `run_shell_cmd`).

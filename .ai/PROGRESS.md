@@ -19,3 +19,8 @@
 - `aether/devices.py` -> `src/devices.rs` — **COMPLETED**
 - `aether/history.py` -> `src/history.rs` — **COMPLETED**
 - `aether/rice.py` -> `src/rice.rs` — **COMPLETED**
+
+## Batch 5 (Updater, Actions, Parser)
+- `aether/updater.py` -> `src/updater.rs` — **COMPLETED**
+- `aether/actions.py` -> `src/actions.rs` — **COMPLETED**
+- `aether/parser.py` -> `src/parser.rs` — **COMPLETED**
