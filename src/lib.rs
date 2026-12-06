@@ -1,0 +1,13 @@
+//! Aether - a fast, modern file manager for Linux with built-in content search.
+
+pub mod config;
+pub mod keybindings;
+
+pub const VERSION: &str = "2.0.0";
+pub const APP_NAME: &str = "Aether";
+pub const APP_ID: &str = "aether";
+
+/// GitHub repository used for update checks ("owner/name").
+/// Change this to your own repository before publishing.
+pub const GITHUB_REPO: &str = "your-github-username/aether";
+pub const HOMEPAGE: &str = "https://github.com/your-github-username/aether";
