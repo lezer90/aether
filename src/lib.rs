@@ -5,6 +5,7 @@ pub mod apps;
 pub mod archives;
 pub mod config;
 pub mod devices;
+pub mod embedder;
 pub mod fileops;
 pub mod git_radar;
 pub mod history;
