@@ -4,6 +4,7 @@ pub mod actions;
 pub mod apps;
 pub mod archives;
 pub mod config;
+pub mod database;
 pub mod devices;
 pub mod embedder;
 pub mod fileops;
